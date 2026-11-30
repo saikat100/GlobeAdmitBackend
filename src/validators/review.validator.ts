@@ -15,7 +15,6 @@ export const createReviewSchema = z.object({
     .optional(),
 })
 
-export type CreateReviewInput = z.infer<typeof createReviewSchema>
 
 // ─── Reply Schema ─────────────────────────────────────────────────────────────
 
@@ -26,4 +25,3 @@ export const replySchema = z.object({
     .max(1000, 'Reply must be at most 1000 characters'),
 })
 
-export type ReplyInput = z.infer<typeof replySchema>

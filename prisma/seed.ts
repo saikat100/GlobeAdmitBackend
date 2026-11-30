@@ -42,7 +42,7 @@ const categories = [
     name: 'Health Insurance',
     slug: 'health-insurance',
     icon: 'ShieldCheck',
-    description: 'Student health and travel insurance plans that meet visa and university requirements.',
+    description: 'Student health insurance plans that meet visa and university requirements.',
   },
 ]
 
@@ -53,7 +53,7 @@ const settings = [
   { key: 'currency_default', value: 'USD', group: 'finance', label: 'Default Currency' },
   { key: 'maintenance_mode', value: 'false', group: 'system', label: 'Maintenance Mode' },
   { key: 'max_upload_size_mb', value: '10', group: 'system', label: 'Max Upload Size (MB)' },
-  { key: 'booking_auto_cancel_days', value: '3', group: 'booking', label: 'Auto-cancel Unpaid Bookings After (days)' },
+  { key: 'booking_auto_cancel_days', value: '3', group: 'booking', label: 'Auto-cancel Pending Bookings After (days)' },
   { key: 'facebook_url', value: 'https://facebook.com/globeadmit', group: 'social', label: 'Facebook Page URL' },
 ]
 

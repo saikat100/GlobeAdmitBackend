@@ -41,20 +41,20 @@ export async function sendPasswordResetEmail(
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px;">
-      <h2 style="color: #4338ca; margin-bottom: 8px;">Reset your password</h2>
+      <h2 style="color: #1636ae; margin-bottom: 8px;">Reset your password</h2>
       <p style="color: #334155; font-size: 14px; line-height: 1.6;">
         Hi ${name},<br /><br />
-        We received a request to reset the password for your GlobeAdmit account. Click the button below to choose a new password. This link expires in 1 hour.
+        We received a request to reset the password for your GlobeAdmit account. Select the button below to choose a new password. This link expires in 1 hour.
       </p>
       <div style="margin: 28px 0;">
-        <a href="${resetUrl}" style="background: #4f46e5; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-block;">
-          Reset Password
+        <a href="${resetUrl}" style="background: #ff6b14; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-block;">
+          Reset password
         </a>
       </div>
       <p style="color: #64748b; font-size: 12px; line-height: 1.6;">
         If you didn't request this, you can safely ignore this email — your password will not be changed.
         If the button doesn't work, copy and paste this link into your browser:<br />
-        <a href="${resetUrl}" style="color: #4f46e5; word-break: break-all;">${resetUrl}</a>
+        <a href="${resetUrl}" style="color: #1636ae; word-break: break-all;">${resetUrl}</a>
       </p>
     </div>
   `

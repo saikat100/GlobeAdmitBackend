@@ -36,7 +36,7 @@ export const uploadDocument: RequestHandler = async (req, res): Promise<void> =>
         return
       }
       if (error.message === 'Access denied') {
-        ApiResponse.error(res, 'Access denied', 403)
+        ApiResponse.error(res, "You don't have access to these documents", 403)
         return
       }
     }
@@ -65,7 +65,7 @@ export const getDocumentsByBooking: RequestHandler = async (req, res): Promise<v
         return
       }
       if (error.message === 'Access denied') {
-        ApiResponse.error(res, 'Access denied', 403)
+        ApiResponse.error(res, "You don't have access to these documents", 403)
         return
       }
     }
@@ -94,7 +94,7 @@ export const deleteDocument: RequestHandler = async (req, res): Promise<void> =>
         return
       }
       if (error.message === 'Access denied') {
-        ApiResponse.error(res, 'Access denied', 403)
+        ApiResponse.error(res, "You don't have access to these documents", 403)
         return
       }
     }

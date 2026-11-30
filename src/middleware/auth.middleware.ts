@@ -15,7 +15,7 @@ export const authenticateToken: RequestHandler = (req, res, next): void => {
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     res.status(401).json({
       success: false,
-      message: 'Authorization header missing or malformed. Expected: Bearer <token>',
+      message: 'Please log in to continue.',
     })
     return
   }
@@ -25,7 +25,7 @@ export const authenticateToken: RequestHandler = (req, res, next): void => {
   if (!token) {
     res.status(401).json({
       success: false,
-      message: 'Bearer token is empty',
+      message: 'Please log in to continue.',
     })
     return
   }
@@ -37,7 +37,7 @@ export const authenticateToken: RequestHandler = (req, res, next): void => {
   } catch {
     res.status(403).json({
       success: false,
-      message: 'Token is invalid or has expired',
+      message: 'Your session has expired. Please log in again.',
     })
   }
 }

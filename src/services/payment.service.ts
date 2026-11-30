@@ -4,13 +4,13 @@ import { getPaginationParams, buildPaginatedMeta } from '../utils/pagination.uti
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export interface CreatePaymentData {
+interface CreatePaymentData {
   method: PaymentMethod
   transactionId?: string
   metadata?: Record<string, unknown>
 }
 
-export interface GetPaymentsParams {
+interface GetPaymentsParams {
   page?: number
   limit?: number
   status?: PaymentStatus
@@ -48,7 +48,7 @@ const paymentWithBooking = {
 
 // ─── Payment Service ──────────────────────────────────────────────────────────
 
-export class PaymentService {
+class PaymentService {
   /**
    * Create a payment record for an existing booking.
    * Only one payment may exist per booking (enforced by Prisma unique constraint).

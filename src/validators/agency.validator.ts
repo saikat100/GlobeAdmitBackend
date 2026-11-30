@@ -35,7 +35,7 @@ export const updateAgencySchema = z
       .optional(),
     email: z
       .string()
-      .email('Must be a valid email address')
+      .email('Enter a valid email address')
       .max(200, 'Email must be at most 200 characters')
       .optional(),
     website: z
@@ -47,4 +47,3 @@ export const updateAgencySchema = z
   })
   .strict()
 
-export type UpdateAgencyInput = z.infer<typeof updateAgencySchema>

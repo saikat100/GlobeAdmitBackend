@@ -12,7 +12,7 @@ function sanitizeValue(value: any): any {
   return value
 }
 
-export const sanitizeMiddleware = (req: Request, res: Response, next: NextFunction): void => {
+export const sanitizeMiddleware = (req: Request, _res: Response, next: NextFunction): void => {
   if (req.body) req.body = sanitizeValue(req.body)
   next()
 }

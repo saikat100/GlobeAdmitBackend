@@ -1,6 +1,6 @@
 # GlobeAdmitBackend
 
-Express + Prisma + MySQL REST API for [GlobeAdmit](https://github.com/saikat100/GlobeAdmitFrontend) — a multi-vendor marketplace for students studying abroad, connecting clients with verified agencies for visa processing, university applications, legal support, document translation, immigration consultation and health insurance.
+Express + Prisma + MySQL REST API for [GlobeAdmit](https://github.com/saikat100/GlobeAdmitFrontend) — a multi-vendor marketplace for students studying abroad, connecting students and guardians with verified agencies for visa processing, university applications, legal support, document translation, immigration consultation and health insurance.
 
 The frontend lives in a separate repository: [saikat100/GlobeAdmitFrontend](https://github.com/saikat100/GlobeAdmitFrontend).
 
@@ -65,7 +65,7 @@ cp .env.example .env
 
 | Variable | Description |
 |---|---|
-| `PORT` | Port the server listens on (e.g. `8000`) |
+| `PORT` | Port the server listens on (e.g. `8001` locally) |
 | `NODE_ENV` | `development` or `production` |
 | `DATABASE_URL` | MySQL connection string — percent-encode any special characters in the password |
 | `JWT_SECRET` | Access token signing secret — long, random, unique per environment |
@@ -96,7 +96,7 @@ npm run prisma:generate
 # Apply migrations (creates a fresh dev DB from prisma/migrations/)
 npm run prisma:migrate
 
-# Start the dev server (http://localhost:8000)
+# Start the dev server (http://localhost:8001)
 npm run dev
 ```
 
@@ -115,6 +115,7 @@ npm run dev
 | `npm run prisma:migrate` | Create & apply a migration (development only) |
 | `npm run prisma:migrate:deploy` | Apply pending migrations non-interactively (use in production/CI) |
 | `npm run prisma:studio` | Open Prisma Studio GUI |
+| `npm run prisma:seed` | Upsert the six service categories and default settings |
 
 ---
 

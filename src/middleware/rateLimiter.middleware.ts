@@ -8,7 +8,7 @@ export const generalLimiter: RateLimitRequestHandler = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   skip: () => isDev,
-  message: { success: false, message: 'Too many requests. Please try again after 15 minutes.' },
+  message: { success: false, message: 'Too many requests. Please try again in 15 minutes.' },
 })
 
 export const authLimiter: RateLimitRequestHandler = rateLimit({
@@ -17,14 +17,5 @@ export const authLimiter: RateLimitRequestHandler = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   skip: () => isDev,
-  message: { success: false, message: 'Too many authentication attempts. Please try again after 15 minutes.' },
-})
-
-export const uploadLimiter: RateLimitRequestHandler = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  limit: isDev ? 1000 : 20,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  skip: () => isDev,
-  message: { success: false, message: 'Too many upload requests. Please try again after 1 hour.' },
+  message: { success: false, message: 'Too many authentication attempts. Please try again in 15 minutes.' },
 })

@@ -15,7 +15,7 @@ export const requireRole = (...roles: string[]): RequestHandler => {
     if (!req.user) {
       res.status(403).json({
         success: false,
-        message: 'Access denied. Authentication required before role check.',
+        message: 'Please log in to continue.',
       })
       return
     }
@@ -23,7 +23,7 @@ export const requireRole = (...roles: string[]): RequestHandler => {
     if (!roles.includes(req.user.role)) {
       res.status(403).json({
         success: false,
-        message: `Access denied. Required role(s): ${roles.join(', ')}. Your role: ${req.user.role}`,
+        message: "Your account type doesn't have permission to do this.",
       })
       return
     }

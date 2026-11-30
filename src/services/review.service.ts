@@ -4,12 +4,12 @@ import { getPaginationParams, buildPaginatedMeta } from '../utils/pagination.uti
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export interface CreateReviewData {
+interface CreateReviewData {
   rating: number
   comment?: string
 }
 
-export interface GetReviewsParams {
+interface GetReviewsParams {
   page?: number
   limit?: number
   sortBy?: string
@@ -30,7 +30,7 @@ const reviewWithUser = {
 
 // ─── Review Service ───────────────────────────────────────────────────────────
 
-export class ReviewService {
+class ReviewService {
   /**
    * Create a review for a completed booking.
    * - Booking must be COMPLETED.

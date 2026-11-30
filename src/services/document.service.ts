@@ -30,7 +30,7 @@ export const DocumentService = {
     }
 
     if (booking.userId !== userId) {
-      throw new Error('Access denied')
+      throw new Error("You don't have access to this booking")
     }
 
     const fileUrl = await uploadToImageBB(file.buffer, file.originalname)
@@ -65,7 +65,7 @@ export const DocumentService = {
 
     // Access control
     if (role === 'USER' && booking.userId !== userId) {
-      throw new Error('Access denied')
+      throw new Error("You don't have access to this booking")
     }
 
     if (role === 'AGENCY') {
@@ -75,7 +75,7 @@ export const DocumentService = {
         select: { id: true },
       })
       if (!agency || agency.id !== booking.agencyId) {
-        throw new Error('Access denied')
+        throw new Error("You don't have access to this booking")
       }
     }
 
@@ -100,7 +100,7 @@ export const DocumentService = {
     }
 
     if (role !== 'ADMIN' && doc.userId !== userId) {
-      throw new Error('Access denied')
+      throw new Error("You don't have access to this booking")
     }
 
     return prisma.bookingDocument.delete({ where: { id } })

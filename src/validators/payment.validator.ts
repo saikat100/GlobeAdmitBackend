@@ -17,4 +17,3 @@ export const createPaymentSchema = z.object({
     .optional(),
 })
 
-export type CreatePaymentInput = z.infer<typeof createPaymentSchema>

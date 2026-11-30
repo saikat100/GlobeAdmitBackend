@@ -4,7 +4,7 @@ import { getPaginationParams, buildPaginatedMeta } from '../utils/pagination.uti
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export interface GetNotificationsParams {
+interface GetNotificationsParams {
   page?: number
   limit?: number
   isRead?: boolean
@@ -13,7 +13,7 @@ export interface GetNotificationsParams {
 
 // ─── Notification Service ─────────────────────────────────────────────────────
 
-export class NotificationService {
+class NotificationService {
   /**
    * Programmatically create a notification for a user.
    */

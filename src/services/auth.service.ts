@@ -21,7 +21,7 @@ const hashResetToken = (token: string): string =>
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 // Mirror of the Prisma-generated User model (all scalar fields)
-export interface UserRecord {
+interface UserRecord {
   id: number
   name: string
   email: string
@@ -41,7 +41,7 @@ export interface UserRecord {
 }
 
 // Mirror of the Prisma-generated Agency model
-export interface AgencyRecord {
+interface AgencyRecord {
   id: number
   userId: number
   name: string
@@ -181,7 +181,7 @@ export const authService = {
     }
 
     if (!user.isActive) {
-      throw new AuthError('This account has been deactivated', 403)
+      throw new AuthError('This account has been deactivated. Contact support if you think this is a mistake.', 403)
     }
 
     const passwordMatch = await comparePassword(password, user.password)
@@ -226,11 +226,11 @@ export const authService = {
     const user = await prisma.user.findUnique({ where: { id: payload.id } }) as UserRecord | null
 
     if (!user || user.refreshToken !== token) {
-      throw new AuthError('Invalid or expired refresh token', 401)
+      throw new AuthError('Your session has expired. Please log in again.', 401)
     }
 
     if (!user.isActive) {
-      throw new AuthError('This account has been deactivated', 403)
+      throw new AuthError('This account has been deactivated. Contact support if you think this is a mistake.', 403)
     }
 
     let agencyId: number | undefined

@@ -5,18 +5,18 @@ import { getPaginationParams, buildPaginatedMeta } from '../utils/pagination.uti
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export interface CreateBookingData {
+interface CreateBookingData {
   serviceId: number
   notes?: string
   scheduledDate?: string | Date
 }
 
-export interface UpdateBookingStatusData {
+interface UpdateBookingStatusData {
   status: BookingStatus
   cancellationReason?: string
 }
 
-export interface GetBookingsParams {
+interface GetBookingsParams {
   page?: number
   limit?: number
   status?: BookingStatus
@@ -76,7 +76,7 @@ const bookingIncludes = {
 
 // ─── Booking Service ──────────────────────────────────────────────────────────
 
-export class BookingService {
+class BookingService {
   /**
    * Create a new booking for a user.
    * Also creates a Commission record at 10% of totalAmount.
@@ -93,7 +93,7 @@ export class BookingService {
     })
 
     if (!service) {
-      throw Object.assign(new Error('Service not found or is inactive'), { statusCode: 404 })
+      throw Object.assign(new Error('This service was not found or is no longer available'), { statusCode: 404 })
     }
 
     const bookingNumber = generateBookingNumber()
@@ -221,13 +221,13 @@ export class BookingService {
     }
 
     if (role === 'USER' && booking.userId !== userId) {
-      throw Object.assign(new Error('Access denied'), { statusCode: 403 })
+      throw Object.assign(new Error("You don't have access to this booking"), { statusCode: 403 })
     }
 
     if (role === 'AGENCY') {
       const agency = await prisma.agency.findFirst({ where: { userId }, select: { id: true } })
       if (!agency || booking.agencyId !== agency.id) {
-        throw Object.assign(new Error('Access denied'), { statusCode: 403 })
+        throw Object.assign(new Error("You don't have access to this booking"), { statusCode: 403 })
       }
     }
 
@@ -272,7 +272,7 @@ export class BookingService {
       agencyId = agency.id
 
       if (booking.agencyId !== agencyId) {
-        throw Object.assign(new Error('Access denied'), { statusCode: 403 })
+        throw Object.assign(new Error("You don't have access to this booking"), { statusCode: 403 })
       }
     }
 
@@ -280,11 +280,11 @@ export class BookingService {
     switch (status) {
       case BookingStatus.CONFIRMED:
         if (role !== 'AGENCY') {
-          throw Object.assign(new Error('Only AGENCY can confirm bookings'), { statusCode: 403 })
+          throw Object.assign(new Error('Only the agency can confirm a booking'), { statusCode: 403 })
         }
         if (current !== BookingStatus.PENDING) {
           throw Object.assign(
-            new Error(`Cannot confirm a booking with status ${current}`),
+            new Error(`A booking with status ${current} can't be confirmed`),
             { statusCode: 422 },
           )
         }
@@ -292,11 +292,11 @@ export class BookingService {
 
       case BookingStatus.IN_PROGRESS:
         if (role !== 'AGENCY') {
-          throw Object.assign(new Error('Only AGENCY can mark bookings as IN_PROGRESS'), { statusCode: 403 })
+          throw Object.assign(new Error('Only the agency can start work on a booking'), { statusCode: 403 })
         }
         if (current !== BookingStatus.CONFIRMED) {
           throw Object.assign(
-            new Error(`Cannot set IN_PROGRESS from status ${current}`),
+            new Error(`Work can't start on a booking with status ${current}`),
             { statusCode: 422 },
           )
         }
@@ -304,11 +304,11 @@ export class BookingService {
 
       case BookingStatus.COMPLETED:
         if (role !== 'AGENCY' && role !== 'ADMIN') {
-          throw Object.assign(new Error('Only AGENCY or ADMIN can complete bookings'), { statusCode: 403 })
+          throw Object.assign(new Error('Only the agency or an admin can mark a booking as completed'), { statusCode: 403 })
         }
         if (current !== BookingStatus.IN_PROGRESS && current !== BookingStatus.CONFIRMED) {
           throw Object.assign(
-            new Error(`Cannot complete a booking with status ${current}`),
+            new Error(`A booking with status ${current} can't be completed`),
             { statusCode: 422 },
           )
         }
@@ -317,16 +317,16 @@ export class BookingService {
       case BookingStatus.CANCELLED:
         if (role === 'USER') {
           if (booking.userId !== actorId) {
-            throw Object.assign(new Error('Access denied'), { statusCode: 403 })
+            throw Object.assign(new Error("You don't have access to this booking"), { statusCode: 403 })
           }
           if (current !== BookingStatus.PENDING) {
             throw Object.assign(
-              new Error('Users can only cancel PENDING bookings'),
+              new Error('You can only cancel a booking while it is still pending'),
               { statusCode: 422 },
             )
           }
         } else if (role !== 'AGENCY' && role !== 'ADMIN') {
-          throw Object.assign(new Error('Insufficient permissions to cancel booking'), { statusCode: 403 })
+          throw Object.assign(new Error("You don't have permission to cancel this booking"), { statusCode: 403 })
         }
         break
 
