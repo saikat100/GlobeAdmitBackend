@@ -4,12 +4,12 @@ const SUFFIX_LENGTH = 5
 /**
  * Generate a unique booking reference number.
  *
- * Format: DFN-YYYYMMDD-XXXXX
- *  - DFN   : Dayfuna prefix
+ * Format: GAD-YYYYMMDD-XXXXX
+ *  - GAD   : GlobeAdmit prefix
  *  - YYYYMMDD : UTC date the number was generated
  *  - XXXXX : 5 random uppercase alphanumeric characters
  *
- * Example: DFN-20260529-K3T9Z
+ * Example: GAD-20260529-K3T9Z
  */
 export const generateBookingNumber = (): string => {
   const now = new Date()
@@ -24,5 +24,5 @@ export const generateBookingNumber = (): string => {
     suffix += ALPHANUMERIC.charAt(Math.floor(Math.random() * ALPHANUMERIC.length))
   }
 
-  return `DFN-${datePart}-${suffix}`
+  return `GAD-${datePart}-${suffix}`
 }

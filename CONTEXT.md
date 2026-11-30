@@ -1,16 +1,31 @@
-# DayfunaBackend — Context
+# GlobeAdmitBackend — Context
 
-REST API for **Dayfuna**, a multi-vendor service marketplace where clients (USER) book services (visa processing, apartment rentals, university applications, legal support, etc.) offered by verified agencies (AGENCY), managed by platform admins (ADMIN).
+REST API for **GlobeAdmit**, a multi-vendor service marketplace where clients (USER) book services (visa processing, apartment rentals, university applications, legal support, etc.) offered by verified agencies (AGENCY), managed by platform admins (ADMIN).
 
 This is one of three separate repos (each with its own git):
 
 | Folder | What | Remote |
 |---|---|---|
-| `DayfunaBackend` (this) | Express + Prisma + MySQL API | `saikat100/DayfunaAPI` |
-| `DayfunaFrontend` | React + Vite web app | `saikat100/Dayfuna-new` |
-| `DayfunaMobileApp` | React Native app | — |
+| `GlobeAdmitBackend` (this) | Express + Prisma + MySQL API | `saikat100/GlobeAdmitBackend` |
+| `GlobeAdmitFrontend` | React + Vite web app | `saikat100/GlobeAdmitFrontend` |
+| `GlobeAdmitMobileApp` | React Native app | — |
 
-Both clients consume this API. Production: `https://dayfuna.com/api/v1`.
+Both clients consume this API. Production: `https://globeadmit.com/api/v1`.
+
+## Business
+
+**GlobeAdmit** is a multi-vendor marketplace for **students going abroad to study**. Clients (USER) book services from verified agencies (AGENCY); admins (ADMIN) run the platform. Domain: globeadmit.
+
+Service categories (seeded in `GlobeAdmitBackend/prisma/seed.ts`):
+
+1. Visa Processing
+2. University Application
+3. Legal Support
+4. Document Translation
+5. Immigration Consultation
+6. Health Insurance
+
+Sister business: **Dayfuna** (Airbnb-style stays & travel). The two products share the same codebase structure but are separate apps with separate databases, repos and deployments. Apartment Rental and Travel Packages belong to Dayfuna, not here.
 
 ## Stack
 
@@ -98,14 +113,16 @@ Conventions: integer autoincrement ids; `slug` on agencies/services/categories/b
 
 ## Environment
 
-Copy `.env.example` → `.env`. Variables: `PORT` (default 5000, README uses 8000), `NODE_ENV`, `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `JWT_REFRESH_SECRET`, `JWT_REFRESH_EXPIRES_IN`, `IMAGEBB_API_KEY` (uploads fall back to placeholders when empty), `CLIENT_URL` (CORS origin + reset-link base), `BCRYPT_ROUNDS` (12), `EMAIL_HOST/PORT/USER/PASSWORD/FROM`.
+Copy `.env.example` → `.env`. Variables: `PORT` (default 5000; local GlobeAdmit uses 8001 so it can run next to Dayfuna on 8000), `NODE_ENV`, `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `JWT_REFRESH_SECRET`, `JWT_REFRESH_EXPIRES_IN`, `IMAGEBB_API_KEY` (uploads fall back to placeholders when empty), `CLIENT_URL` (CORS origin + reset-link base), `BCRYPT_ROUNDS` (12), `EMAIL_HOST/PORT/USER/PASSWORD/FROM`.
 
 `.env` and `.env.production` hold real secrets — never commit or paste them.
 CORS allows only `CLIENT_URL` (single origin) with credentials. In production `trust proxy` is set to 1.
 
 ## Deployment
 
-Push to `main` → `.github/workflows/deploy.yml` SSHes to the server and runs `/root/deploy-backend.sh` (should run `prisma:migrate:deploy` before restart). Secrets: `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`.
+**No deploy workflow yet.** The copied Dayfuna `deploy.yml` was deliberately not committed (it would deploy to Dayfuna's server). Add a GlobeAdmit workflow/server script (running `prisma:migrate:deploy` + `npm run prisma:seed` on first deploy) before enabling auto-deploy.
+
+Local DB: `globeAdmitDB` on the XAMPP MariaDB (`localhost:3306`). Seed categories/settings with `npm run prisma:seed`.
 
 ## Gotchas
 

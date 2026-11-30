@@ -1,8 +1,8 @@
-# DayfunaAPI
+# GlobeAdmitBackend
 
-Express + Prisma + MySQL REST API for [Dayfuna](https://github.com/saikat100/Dayfuna-new) — a multi-vendor service marketplace connecting clients with verified agencies for visa processing, apartment rentals, university applications, legal support, and more.
+Express + Prisma + MySQL REST API for [GlobeAdmit](https://github.com/saikat100/GlobeAdmitFrontend) — a multi-vendor marketplace for students studying abroad, connecting clients with verified agencies for visa processing, university applications, legal support, document translation, immigration consultation and health insurance.
 
-The frontend lives in a separate repository: [saikat100/Dayfuna-new](https://github.com/saikat100/Dayfuna-new).
+The frontend lives in a separate repository: [saikat100/GlobeAdmitFrontend](https://github.com/saikat100/GlobeAdmitFrontend).
 
 ---
 
@@ -25,7 +25,7 @@ The frontend lives in a separate repository: [saikat100/Dayfuna-new](https://git
 ## Project Structure
 
 ```
-DayfunaAPI/
+GlobeAdmitBackend/
 ├── prisma/
 │   ├── schema.prisma        # Data model — source of truth
 │   └── migrations/          # Versioned migration history
@@ -53,8 +53,8 @@ DayfunaAPI/
 ### Setup
 
 ```bash
-git clone https://github.com/saikat100/DayfunaAPI.git
-cd DayfunaAPI
+git clone https://github.com/saikat100/GlobeAdmitBackend.git
+cd GlobeAdmitBackend
 npm install
 
 # Copy the environment template and fill in real values
@@ -73,13 +73,13 @@ cp .env.example .env
 | `JWT_REFRESH_SECRET` | Refresh token signing secret — must differ from `JWT_SECRET` |
 | `JWT_REFRESH_EXPIRES_IN` | Refresh token lifetime (e.g. `30d`) |
 | `IMAGEBB_API_KEY` | ImgBB API key for image uploads; omit and uploads fall back to placeholder URLs |
-| `CLIENT_URL` | Exact origin of the frontend, used for CORS and building password-reset links (e.g. `https://dayfuna.com`) |
+| `CLIENT_URL` | Exact origin of the frontend, used for CORS and building password-reset links (e.g. `https://globeadmit.com`) |
 | `BCRYPT_ROUNDS` | Password hashing cost factor (e.g. `12`) |
 | `EMAIL_HOST` | SMTP host for sending password-reset emails (e.g. `smtp.gmail.com`) |
 | `EMAIL_PORT` | SMTP port (`587` for TLS) |
 | `EMAIL_USER` | SMTP account email — for Gmail, the full `@gmail.com` address |
 | `EMAIL_PASSWORD` | SMTP account password — for Gmail, a 16-character [App Password](https://myaccount.google.com/apppasswords), not your normal login password |
-| `EMAIL_FROM` | "From" header on sent emails (e.g. `Dayfuna <no-reply@dayfuna.com>`) |
+| `EMAIL_FROM` | "From" header on sent emails (e.g. `GlobeAdmit <no-reply@globeadmit.com>`) |
 
 If `EMAIL_USER`/`EMAIL_PASSWORD` are left blank, password-reset emails aren't sent — the reset link is logged to the console instead, which is convenient for local development without setting up SMTP.
 

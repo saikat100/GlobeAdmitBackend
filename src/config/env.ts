@@ -42,7 +42,7 @@ export const config = {
     port: parseInt(getEnv('EMAIL_PORT', '587'), 10),
     user: getEnv('EMAIL_USER', ''),
     password: getEnv('EMAIL_PASSWORD', ''),
-    from: getEnv('EMAIL_FROM', 'Dayfuna <no-reply@dayfuna.com>'),
+    from: getEnv('EMAIL_FROM', 'GlobeAdmit <no-reply@globeadmit.com>'),
   },
 
   bcrypt: {

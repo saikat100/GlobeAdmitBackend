@@ -17,7 +17,7 @@ export async function uploadToImageBB(
   if (!apiKey || apiKey === 'your_imagebb_api_key_here') {
     logger.warn('IMAGEBB_API_KEY not configured – using placeholder image URL')
     const safeName = originalName.replace(/[^a-zA-Z0-9._-]/g, '_')
-    return `https://placeholder.dayfuna.com/uploads/${Date.now()}-${safeName}`
+    return `https://placeholder.globeadmit.com/uploads/${Date.now()}-${safeName}`
   }
 
   const form = new FormData()

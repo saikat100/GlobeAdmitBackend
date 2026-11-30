@@ -19,7 +19,7 @@ const consoleFormat = printf(({ level, message, timestamp: ts, stack }) => {
 
 export const logger = winston.createLogger({
   level: process.env.NODE_ENV === 'production' ? 'warn' : 'debug',
-  defaultMeta: { service: 'dayfuna-api' },
+  defaultMeta: { service: 'globeadmit-api' },
   transports: [
     // ── Console ──────────────────────────────────────────────────────────────
     new winston.transports.Console({
