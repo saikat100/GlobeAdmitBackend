@@ -29,6 +29,9 @@ coverage/
 # ─── Prisma ───────────────────────────────────────────────────────────────────
 prisma/generated/
 
+# ─── Local demo data (wipes + reseeds the local DB; never commit) ────────────
+prisma/seed.demo.ts
+
 # ─── Uploads ──────────────────────────────────────────────────────────────────
 uploads/
 

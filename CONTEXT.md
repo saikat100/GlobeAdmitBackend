@@ -41,6 +41,7 @@ Node.js, Express 5, TypeScript 6 (CommonJS output to `dist/`), Prisma 5 + MySQL,
 | `npm run prisma:migrate` | Create + apply migration (dev, interactive) |
 | `npm run prisma:migrate:deploy` | Apply migrations non-interactively (prod/CI) |
 | `npm run prisma:studio` | DB GUI |
+| `npm run seed:demo -- --yes` | LOCAL ONLY: `prisma/seed.demo.ts` is gitignored (not in the repo). It WIPES every table in the DB from `DATABASE_URL` (except `_prisma_migrations`) and reseeds a large realistic demo dataset (agencies, services, users, bookings, reviews, chats, blogs, ...). Refuses to run without `--yes`; one shared demo password documented in the file's header. |
 
 There is no test suite and no lint script.
 
