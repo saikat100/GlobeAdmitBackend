@@ -1,10 +1,11 @@
 # ─── Dependencies ─────────────────────────────────────────────────────────────
 node_modules/
 
-# ─── Build Output ─────────────────────────────────────────────────────────────
+# ─── Build output ─────────────────────────────────────────────────────────────
 dist/
+*.tsbuildinfo
 
-# ─── Environment Variables ────────────────────────────────────────────────────
+# ─── Environment variables (real values live only on the server / your machine)
 .env
 .env.*
 !.env.example
@@ -12,6 +13,10 @@ dist/
 # ─── Logs ─────────────────────────────────────────────────────────────────────
 logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # ─── Runtime / PIDs ───────────────────────────────────────────────────────────
 pids/
@@ -19,21 +24,42 @@ pids/
 *.seed
 *.pid.lock
 
-# ─── Testing & Coverage ───────────────────────────────────────────────────────
+# ─── Testing and coverage ─────────────────────────────────────────────────────
 coverage/
 .nyc_output/
-
-# ─── Cache ────────────────────────────────────────────────────────────────────
-*.tsbuildinfo
+.eslintcache
 
 # ─── Prisma ───────────────────────────────────────────────────────────────────
 prisma/generated/
 
-# ─── Local demo data (wipes + reseeds the local DB; never commit) ────────────
+# ─── Local demo data (wipes and reseeds the local DB; never commit) ───────────
 prisma/seed.demo.ts
 
-# ─── Uploads ──────────────────────────────────────────────────────────────────
+# ─── User uploads ─────────────────────────────────────────────────────────────
 uploads/
+
+# ─── Database dumps ───────────────────────────────────────────────────────────
+*.dump
+*.sqlite
+*.sqlite3
+backups/
+
+# ─── Secrets and credentials (never commit) ────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.p8
+*.pfx
+*.crt
+*.cer
+*.mobileprovision
+*.jks
+*.keystore
+!debug.keystore
+keystore.properties
+service-account*.json
+google-services.json
+GoogleService-Info.plist
 
 # ─── OS ───────────────────────────────────────────────────────────────────────
 .DS_Store
@@ -41,17 +67,33 @@ uploads/
 ._*
 .Spotlight-V100
 .Trashes
+ehthumbs.db
+Thumbs.db
 
 # ─── Editor ───────────────────────────────────────────────────────────────────
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+*.iml
 *.suo
 *.sw?
 
-# ─── Claude Code ──────────────────────────────────────────────────────────────
+# ─── Local tooling and AI assistants (machine-specific, regenerated) ──────────
 .claude/
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/shots/
 
-# Server deploy workflow: kept local until the VPS and GitHub secrets are set up (see PROJECTS.md)
+# ─── Scratch ──────────────────────────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+# ─── Server deploy workflow: local until the VPS and GitHub secrets exist ────
+# Remove this line (and push the file) after wizard stage 13. See PROJECTS.md.
 .github/workflows/deploy.yml
